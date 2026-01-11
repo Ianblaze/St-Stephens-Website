@@ -1,13 +1,196 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* src/index.css */
+
+/* Fonts: fast dev import. For production prefer link tag or local font files. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base reset and typography */
+:root {
+  --brand-bg: linear-gradient(180deg,#fffaf7 0%, #fffefb 60%, #fff7d8 100%);
+  --card-bg: #ffffff;
+  --muted: #6b7280;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Base body */
+html, body, #root {
+  height: 100%;
+}
+body {
+  @apply font-sans text-gray-800 bg-[var(--brand-bg)];
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  color: #111827;
+}
+
+/* Small helpers */
+.container-w {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Accessibility focus */
+:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(230,138,31,0.12);
+  border-radius: 8px;
+}
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.06);
+}
+
+/* Small utility to hide while JS splash was showing (defensive) */
+.js-hidden { visibility: hidden; opacity: 0; transform: translateY(6px); }
+.js-visible { visibility: visible; opacity: 1; transform: translateY(0); transition: opacity 360ms ease, transform 360ms cubic-bezier(.2,.9,.2,1); }
+
+/* ============================================== */
+/* 🔥 Fade-in on Scroll Animation Styles (new)     */
+/* ============================================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms cubic-bezier(.2,.9,.2,1), transform 520ms cubic-bezier(.2,.9,.2,1);
+  will-change: transform, opacity;
+}
+
+.fade-in.fade-in--visible,
+.fade-in--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-cinematic-shadow {
+  box-shadow: 0 30px 70px rgba(16, 24, 40, 0.08);
+  border-radius: 0.75rem;
+  transform-origin: center;
+}
+
+/* Optional modifiers */
+.fade-in--fast {
+  transition-duration: 360ms;
+}
+.fade-in--slow {
+  transition-duration: 760ms;
+}
+
+/* Accessibility: respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Navbar: ensure transition present always (prevents abrupt first paint) */
+.site-nav,
+.site-nav .nav-inner,
+.site-nav .nav-left img {
+  transition: height 300ms cubic-bezier(.2,.9,.2,1), padding 300ms ease, box-shadow 300ms ease;
+}
+
+/* ScrollTopButton baseline (if you want overrides) */
+.stb { transition: opacity 300ms ease, transform 300ms cubic-bezier(.2,.9,.2,1); }
+
+/* timeline reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 720ms cubic-bezier(.2,.9,.2,1), transform 720ms cubic-bezier(.2,.9,.2,1);
+}
+.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* a gentle card/prose style */
+.prose-sm p {
+  margin: 0 0 0.8rem 0;
+}
+
+/* Make card a new stacking context so children z-index behave predictably */
+.timeline-card {
+  isolation: isolate;
+  overflow: visible; /* keep as before */
+  position: relative;
+}
+
+/* ensure details never sit above the toggle */
+.timeline-card .details {
+  position: relative;
+  z-index: 0;
+}
+
+/* strong paint/canvas hint for the toggle button so Chrome composes it separately */
+.timeline-card .toggle-btn {
+  position: relative;
+  z-index: 9999 !important; /* very high so it's above details */
+  transform: translateZ(0);  /* promote to its own layer */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+  /* keep smoothing consistent */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* details (animate only max-height + padding) */
+.details {
+  max-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  transition: max-height 420ms cubic-bezier(.2,.9,.2,1), padding 320ms ease;
+}
+
+/* expanded modifier handled inline or via class */
+.details.expanded {
+  max-height: 1000px;
+  padding-top: 1rem;
+}
+
+/* Keep buttons composited separately for stability */
+button {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  -webkit-font-smoothing: antialiased;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 🎄 Fairy lights strand */
+/* 🎄 Navbar Christmas Lights */
+.navbar-lights {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.navbar-lights svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Bulb glow */
+.navbar-light {
+  fill: #ffd27d;
+  filter: drop-shadow(0 0 4px rgba(255, 210, 125, 0.9))
+          drop-shadow(0 0 8px rgba(255, 190, 90, 0.6));
 }

@@ -1,0 +1,10 @@
+{
+    year: 2023,
+    title: "75th Anniversary Celebrations",
+    excerpt: "In 2023, St. Stephen's joyfully celebrated its 75th year — a milestone anniversary for the parish community.",
+    details:
+      "2023 marked the 75th anniversary of St. Stephen's Church — a significant milestone of faith and service. The parish marked the occasion with heartfelt celebrations, thanksgiving services, and community gatherings that honoured seven and a half decades of worship, outreach, and fellowship. Parishioners, both long-standing and recent, reflected on the generations of ministry and the continuing commitment to serving the neighbourhood. Special liturgies and commemorative events brought the community together in gratitude and remembrance.",
+    image: img2023,
+  },
+
+  import img2023 from "../../assets/c2.jpeg";
