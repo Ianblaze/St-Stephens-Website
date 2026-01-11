@@ -40,11 +40,53 @@ function isSameDay(a, b) {
 // --- Announcements ---
 const announcements = [
 
+  {
+    id:16,
+    dateTitle: "Sunday 4th January, 2026",
+    addedTimestamp: "2026-01-04T00:00:00Z",
+    fullText: `Sunday, 11th January 2026 is the Feast of the Baptism of the Lord.
+
+The Parish Pastoral Council meeting will be held today (Sunday, 4th January 2026) immediately after the 10.00 a.m. Mass. All members are requested to be present for this meeting.
+
+As a spiritual preparation for our Parish Feast to be celebrated on Sunday, 25th January 2026, a triduum will be held from Thursday, 22nd January to Saturday, 24th January at the 7.00 p.m. Mass. A guest priest will celebrate and preach at the triduum Masses.
+
+The Feast Mass on Sunday, 25th January will be celebrated at 9.00 a.m. only. There will be no 8.30 a.m. or 10.00 a.m. Mass on that day.
+
+After the Masses during the triduum, games and food stalls will be organised. Parishioners are encouraged to kindly patronize and participate.
+
+A raffle draw has also been organised. Raffle tickets will be available near the Book Stall or through your coordinators.
+`,
+
+glimpse: 'PPC meeting today after 10 a.m. Mass, Feast of the Baptism of the Lord on 11th January, and Parish Feast triduum and feast schedule announced.'
+  },
+
+
+   {
+    id:15,
+    dateTitle: "Sunday 28th December, 2025",
+    addedTimestamp: "2025-12-28T00:00:00Z",
+    fullText: `Since we are having the Holy Hour on 31st December 2025, the First Friday Holy Hour i.e. on 2nd January 2026 will be a prayer service which will be held on the ground floor chapel.
+
+The judges for the Crib Contest will visit your respective cribs on Monday, 29th December around 7.00 p.m. onwards. Those who have participated in the contest are kindly requested to be present at the crib.
+
+On Wednesday, 31st December (New Year’s Eve), we will have Holy Hour of Thanksgiving at 9.00 p.m. followed by Mass at 10.00 p.m.
+
+Thursday, 1st January 2026 is the Solemnity of Mary, Mother of God and also New Year’s Day. Masses will be at 7.00 a.m. (Konkani), 9.00 a.m. (English) and 11.00 a.m. (Hindi). There will be no evening Mass.
+
+The Parish Pastoral Council meeting will be held on Sunday, 4th January 2026 immediately after the 10.00 a.m. Mass. All members are requested to be present for this meeting.
+
+The Parish Office will remain closed on Thursday, 1st January and Friday, 2nd January 2026.`,
+
+    glimpse:'Holy Hour on 31st December, New Year’s Eve Mass timings, Solemnity of Mary on 1st January, PPC meeting on 4th January, and Parish Office closure announced.'
+
+  
+    },
+
 
     {
-      id: 13,
-      dateTitle: "Sunday December 21st, 2025",
-      addedTimestamp: "2025-12-14T00:00:00Z",
+      id: 14,
+      dateTitle: "Sunday 21st December, 2025",
+      addedTimestamp: "2025-12-21T00:00:00Z",
       fullText: `Saint Stephen’s Church, located at 1, L. Jagmohandas Marg, Cumballa Hill, Mumbai – 400036, announces the notices for the week of Sunday, 11th January, 2026. St Stephen’s Youth will be hosting their Youth Café on Sunday, 11th January, after the 7.00 am, 8.30 am, and 10.00 am Masses, and parishioners are kindly requested to patronise and encourage the youth.
   
   As a spiritual preparation for the Parish Feast to be celebrated on Sunday, 25th January, 2026, a triduum will be held from Thursday, 22nd January to Saturday, 24th January during the 7.00 pm Mass. A guest priest will celebrate and preach at these triduum Masses. On Sunday, 25th January, the Feast Mass will be celebrated at 9.00 am only, and there will be no 8.30 am or 10.00 am Masses on that day. After the Masses during the triduum, games and food stalls will be organised in the basement, and parishioners are encouraged to participate. A raffle draw has also been organised, and raffle tickets are available near the book stall or through the coordinators.
