@@ -6,6 +6,7 @@ import React, { useState, useRef, useEffect } from "react";
  * - Automatic badge: "Latest" / "Last week"
  * - Smooth JS-driven height animation
  * - Numbered paragraphs and Parish Priest stamp
+ * - Auto-sorted by timestamp (newest first)
  */
 
 // --- Helper date functions ---
@@ -37,28 +38,80 @@ function isSameDay(a, b) {
   return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
-// --- Announcements ---
-const announcements = [
-
-
-    {
-      id: 13,
-      dateTitle: "Sunday December 21st, 2025",
-      addedTimestamp: "2025-12-14T00:00:00Z",
-      fullText: `Saint Stephen’s Church, located at 1, L. Jagmohandas Marg, Cumballa Hill, Mumbai – 400036, announces the notices for the week of Sunday, 11th January, 2026. St Stephen’s Youth will be hosting their Youth Café on Sunday, 11th January, after the 7.00 am, 8.30 am, and 10.00 am Masses, and parishioners are kindly requested to patronise and encourage the youth.
-  
-  As a spiritual preparation for the Parish Feast to be celebrated on Sunday, 25th January, 2026, a triduum will be held from Thursday, 22nd January to Saturday, 24th January during the 7.00 pm Mass. A guest priest will celebrate and preach at these triduum Masses. On Sunday, 25th January, the Feast Mass will be celebrated at 9.00 am only, and there will be no 8.30 am or 10.00 am Masses on that day. After the Masses during the triduum, games and food stalls will be organised in the basement, and parishioners are encouraged to participate. A raffle draw has also been organised, and raffle tickets are available near the book stall or through the coordinators.
-  
-  The Andrean Cultural Council will be organising a three-day cultural festival on 6th, 7th, and 8th February, 2026 at the St Andrew’s High School grounds in Bandra. Parishioners are requested to look up the notice board for further details regarding the event.
-  `,
-      glimpse: 'youth café on 11th January, triduum from 22nd-24th January, and parish feast on 25th January announced.'
-    },
-  
+// --- Announcements (order doesn't matter - will be auto-sorted) ---
+const announcementsRaw = [
   {
-  id: 12,
-  dateTitle: "Sunday 14th December, 2025",
-  addedTimestamp: "2025-12-14T00:00:00Z",
-  fullText: `St. Stephen Youth will have their Youth Café stall on Sunday, 14th December 2025 after the 7.00 a.m., 8.30 a.m. and 10.00 a.m. Masses. Requesting all parishioners to kindly patronize and encourage our youth.
+    dateTitle: "Sunday 18th January, 2026",
+    addedTimestamp: "2026-01-18T00:00:00Z",
+    fullText: `Since we are having the Holy Hour on 31st December 2025, the First Friday Holy Hour on 2nd January 2026 will be a prayer service.
+On Wednesday, 31st December (New Year's Eve), we will have Holy Hour of Thanksgiving at 9.00 p.m. followed by Mass at 10.00 p.m.
+Thursday, 1st January 2026 is the Solemnity of Mary, Mother of God. Masses will be at 7.00 a.m., 9.00 a.m. and 11.00 a.m.
+The Parish Office will remain closed on 1st and 2nd January 2026.`,
+    glimpse: 'First Friday prayer service on 2nd January. New Year\'s Eve Holy Hour at 9 p.m. Solemnity of Mary on 1st January. Parish Office closed 1st-2nd January.'
+  },
+
+  {
+    dateTitle: "Sunday 11th January, 2026",
+    addedTimestamp: "2026-01-11T00:00:00Z",
+    fullText: `Sunday, 11th January 2026 is the Feast of the Baptism of the Lord.
+The Parish Pastoral Council meeting will be held today immediately after the 10.00 a.m. Mass.
+As a spiritual preparation for our Parish Feast on Sunday, 25th January 2026, a triduum will be held from Thursday, 22nd January to Saturday, 24th January at the 7.00 p.m. Mass.
+The Feast Mass on Sunday, 25th January will be celebrated at 9.00 a.m. only. There will be no 8.30 a.m. or 10.00 a.m. Mass.
+After the Masses during the triduum, games and food stalls will be organised.`,
+    glimpse: 'Feast of the Baptism of the Lord today. PPC meeting after 10 a.m. Mass. Parish Feast triduum from 22nd-24th January announced.'
+  },
+
+  {
+    dateTitle: "Sunday 4th January, 2026",
+    addedTimestamp: "2026-01-04T00:00:00Z",
+    fullText: `Sunday, 11th January 2026 is the Feast of the Baptism of the Lord.
+
+The Parish Pastoral Council meeting will be held today (Sunday, 4th January 2026) immediately after the 10.00 a.m. Mass. All members are requested to be present for this meeting.
+
+As a spiritual preparation for our Parish Feast to be celebrated on Sunday, 25th January 2026, a triduum will be held from Thursday, 22nd January to Saturday, 24th January at the 7.00 p.m. Mass. A guest priest will celebrate and preach at the triduum Masses.
+
+The Feast Mass on Sunday, 25th January will be celebrated at 9.00 a.m. only. There will be no 8.30 a.m. or 10.00 a.m. Mass on that day.
+
+After the Masses during the triduum, games and food stalls will be organised. Parishioners are encouraged to kindly patronize and participate.
+
+A raffle draw has also been organised. Raffle tickets will be available near the Book Stall or through your coordinators.
+`,
+    glimpse: 'PPC meeting today after 10 a.m. Mass, Feast of the Baptism of the Lord on 11th January, and Parish Feast triduum and feast schedule announced.'
+  },
+
+  {
+    dateTitle: "Sunday 28th December, 2025",
+    addedTimestamp: "2025-12-28T00:00:00Z",
+    fullText: `Since we are having the Holy Hour on 31st December 2025, the First Friday Holy Hour i.e. on 2nd January 2026 will be a prayer service which will be held on the ground floor chapel.
+
+The judges for the Crib Contest will visit your respective cribs on Monday, 29th December around 7.00 p.m. onwards. Those who have participated in the contest are kindly requested to be present at the crib.
+
+On Wednesday, 31st December (New Year's Eve), we will have Holy Hour of Thanksgiving at 9.00 p.m. followed by Mass at 10.00 p.m.
+
+Thursday, 1st January 2026 is the Solemnity of Mary, Mother of God and also New Year's Day. Masses will be at 7.00 a.m. (Konkani), 9.00 a.m. (English) and 11.00 a.m. (Hindi). There will be no evening Mass.
+
+The Parish Pastoral Council meeting will be held on Sunday, 4th January 2026 immediately after the 10.00 a.m. Mass. All members are requested to be present for this meeting.
+
+The Parish Office will remain closed on Thursday, 1st January and Friday, 2nd January 2026.`,
+    glimpse:'Holy Hour on 31st December, New Years Eve Mass timings, Solemnity of Mary on 1st January, PPC meeting on 4th January, and Parish Office closure announced.'
+  },
+
+  {
+    dateTitle: "Sunday 21st December, 2025",
+    addedTimestamp: "2025-12-21T00:00:00Z",
+    fullText: `Saint Stephen's Church, located at 1, L. Jagmohandas Marg, Cumballa Hill, Mumbai – 400036, announces the notices for the week of Sunday, 11th January, 2026. St Stephen's Youth will be hosting their Youth Café on Sunday, 11th January, after the 7.00 am, 8.30 am, and 10.00 am Masses, and parishioners are kindly requested to patronise and encourage the youth.
+
+As a spiritual preparation for the Parish Feast to be celebrated on Sunday, 25th January, 2026, a triduum will be held from Thursday, 22nd January to Saturday, 24th January during the 7.00 pm Mass. A guest priest will celebrate and preach at these triduum Masses. On Sunday, 25th January, the Feast Mass will be celebrated at 9.00 am only, and there will be no 8.30 am or 10.00 am Masses on that day. After the Masses during the triduum, games and food stalls will be organised in the basement, and parishioners are encouraged to participate. A raffle draw has also been organised, and raffle tickets are available near the book stall or through the coordinators.
+
+The Andrean Cultural Council will be organising a three-day cultural festival on 6th, 7th, and 8th February, 2026 at the St Andrew's High School grounds in Bandra. Parishioners are requested to look up the notice board for further details regarding the event.
+`,
+    glimpse: 'youth café on 11th January, triduum from 22nd-24th January, and parish feast on 25th January announced.'
+  },
+
+  {
+    dateTitle: "Sunday 14th December, 2025",
+    addedTimestamp: "2025-12-14T00:00:00Z",
+    fullText: `St. Stephen Youth will have their Youth Café stall on Sunday, 14th December 2025 after the 7.00 a.m., 8.30 a.m. and 10.00 a.m. Masses. Requesting all parishioners to kindly patronize and encourage our youth.
 
 First Holy Communion will be administered to our children on Sunday, 21st December 2025 at the 10.00 a.m. Mass. We keep them in our prayers.
 
@@ -75,14 +128,10 @@ The Cathedral Choir will have an evening of Christmas music on Saturday, 20th De
 Take Charge mentorship is now open to youth aged 18 to 24 years. Each selected young adult will receive one-to-one mentoring from a senior professional along with workshops and developmental programs to help them grow in confidence, skills and career clarity. The last date for registration is 28th February 2026. Kindly look up the notice board for details.
 
 SCC Coordinators are requested to collect the Parish calendars from the Parish Office during office hours and distribute them to the families before the New Year begins.`,
-   glimpse:
-   "Youth Café today after morning Masses. Christmas confessions, Christmas Eve and Christmas Day Mass timings, Family Crib contest deadline, and youth mentorship programme announced."
+    glimpse: "Youth Café today after morning Masses. Christmas confessions, Christmas Eve and Christmas Day Mass timings, Family Crib contest deadline, and youth mentorship programme announced."
+  },
 
-
-},
-  
   {
-    id: 11,
     dateTitle: "Sunday 7th December, 2025",
     addedTimestamp: "2025-12-07T00:00:00Z",
     fullText: `Today we will have the Parish Pastoral Council meeting immediately after the 10.00 a.m. Mass. Requesting all the PPC members to attend this meeting.
@@ -96,15 +145,13 @@ Christmas hampers worth Rs. 3,000/- each will be provided to the needy families 
 Registration forms for the Family Crib contest are available in the Parish Office or at the Book Stall. The last date for registration is Sunday, 14th December 2025.
 
 The Centre for Social Action will be conducting their annual Advent campaign for hunger and disease. Envelopes for the same will be distributed after every Mass.`,
-    glimpse:
-      "PPC meeting today after 10 a.m. Mass. Christmas confessions, First Holy Communion on 21st December, and Family Crib contest registrations announced."
+    glimpse: "PPC meeting today after 10 a.m. Mass. Christmas confessions, First Holy Communion on 21st December, and Family Crib contest registrations announced."
   },
 
   {
-  id: 13,
-  dateTitle: "Sunday 30th November, 2025",
-  addedTimestamp: "2025-11-30T00:00:00Z",
-  fullText: `Today, Sunday 30th November 2025, the youth of our parish will be conducting a workshop on Interpersonal Skills after the 10.00 a.m. Mass. Requesting all PPC members, coordinators, animators, heads of associations and their members to attend and encourage our youth.
+    dateTitle: "Sunday 30th November, 2025",
+    addedTimestamp: "2025-11-30T00:00:00Z",
+    fullText: `Today, Sunday 30th November 2025, the youth of our parish will be conducting a workshop on Interpersonal Skills after the 10.00 a.m. Mass. Requesting all PPC members, coordinators, animators, heads of associations and their members to attend and encourage our youth.
 
 The Parish Pastoral Council meeting will be held on Sunday, 7th December immediately after the 10.00 a.m. Mass. All PPC members are requested to attend this meeting.
 
@@ -113,35 +160,28 @@ Each community will organise an Advent Prayer Service in their respective commun
 Christmas hampers worth Rs. 3,000/- each will be provided to the needy families of our parish. Those who would like to make a contribution towards the same can give a cheque in the name of St. Stephen Church, clearly stating that it is for the Christmas hamper.
 
 This year, we have organised a Family and Community Crib competition and invite all parishioners to take part. Registration forms are available in the Parish Office or at the Book Stall.`,
-    glimpse:
-  "Youth workshop today after 10 a.m. Mass. Advent prayer services begin in communities and Family & Community Crib competition announced."
-
-
-},
+    glimpse: "Youth workshop today after 10 a.m. Mass. Advent prayer services begin in communities and Family & Community Crib competition announced."
+  },
 
   {
-    id: 10,
     dateTitle: "Sunday 23rd November, 2025",
     addedTimestamp: "2025-11-23T00:00:00Z",
     fullText: `As we celebrate the Solemnity of Our Lord Jesus Christ, the King of the Universe, we invite all our parishioners to spend time in prayer and adoration before the Eucharistic Lord and to join in the procession after the 5.00 p.m. Mass. Kindly refer to the community-wise adoration schedule displayed on the notice board. Please note that there will be no 4.00 p.m. and 6.00 p.m. Mass on this day.
 
 In preparation for Christmas, we invite our parishioners to assist in the cleaning of the Church on Saturday, 29th November 2025 after the 7.00 a.m. Mass. Those willing to render their service are requested to give their names to the ushers.
 
-The Youth of St. Stephen’s will be conducting an Interpersonal Skills Workshop on Sunday, 30th November 2025 after the 10.00 a.m. Mass in the Parish Hall. Kindly participate and encourage our youth.
+The Youth of St. Stephen's will be conducting an Interpersonal Skills Workshop on Sunday, 30th November 2025 after the 10.00 a.m. Mass in the Parish Hall. Kindly participate and encourage our youth.
 
 We begin the holy season of Advent from next Sunday, 30th November 2025. Every community will be conducting an Advent Prayer Service in their respective communities. We request all parishioners to participate so that we may prepare ourselves spiritually to celebrate Christmas meaningfully.
 
 The Parish Pastoral Council meeting will be held on Sunday, 7th December immediately after the 10.00 a.m. Mass. All PPC members are requested to attend.`,
-    glimpse:
-      "Solemnity of Christ the King celebrated today with adoration and procession. Advent begins next Sunday and PPC meeting announced for 7th December."
+    glimpse: "Solemnity of Christ the King celebrated today with adoration and procession. Advent begins next Sunday and PPC meeting announced for 7th December."
   },
 
-
   {
-    id: 9,
     dateTitle: "Sunday 16th November, 2025",
     addedTimestamp: "2025-11-16T00:00:00Z",
-    fullText: `Next Sunday, 23rd November, 2025 we celebrate the Solemnity of Our Lord Jesus Christ, the King of the Universe. After the 10.00 a.m. Mass till 4.00 p.m., there will be adoration animated by different communities. At 4.00 p.m. we invite all our parishioners to an hour of adoration followed by Mass at 5.00 p.m. celebrated by Fr. Walter D’Souza. This Mass will be followed by a procession with the Blessed Sacrament to Villa Theresa School, followed by Homily and Benediction by Fr. Walter. Please participate actively in the Holy Hours, Eucharist and Procession. The schedule for Community wise adoration is as follows:
+    fullText: `Next Sunday, 23rd November, 2025 we celebrate the Solemnity of Our Lord Jesus Christ, the King of the Universe. After the 10.00 a.m. Mass till 4.00 p.m., there will be adoration animated by different communities. At 4.00 p.m. we invite all our parishioners to an hour of adoration followed by Mass at 5.00 p.m. celebrated by Fr. Walter D'Souza. This Mass will be followed by a procession with the Blessed Sacrament to Villa Theresa School, followed by Homily and Benediction by Fr. Walter. Please participate actively in the Holy Hours, Eucharist and Procession. The schedule for Community wise adoration is as follows:
 
 11.00 a.m.  12.00 noon – Sunday School, Confirmation and Youth
 12.00 noon – 1.00 p.m. – Romans consisting of Communities 3 & 7
@@ -149,34 +189,30 @@ The Parish Pastoral Council meeting will be held on Sunday, 7th December immedia
 2.00 p.m. – 3.00 p.m. – Ephesians consisting of Communities 2 & 4
 3.00 p.m. – 4.00 p.m. – Corinthians consisting of Communities 1 & 6
 4.00 p.m. – 5.00 p.m. – Holy Hour for the entire parish including religious sisters
-5.00 p.m. – Holy Eucharist celebrated by Fr. Walter D’Souza followed by procession.
+5.00 p.m. – Holy Eucharist celebrated by Fr. Walter D'Souza followed by procession.
 
 Please note, there will be no 4.00 p.m. & 6.00 p.m. Mass next Sunday.
 
 Christmas hamper worth Rs 3,000/- each will be provided to the needy families of our parish. Those who would like to make a contribution towards the same can give a cheque in favour of St Stephen Church clearly stating that it is for the Christmas hamper.`,
-    glimpse:
-      "Next Sunday is the Solemnity of Christ the King with adoration from 10 a.m. to 4 p.m. followed by 5 p.m. Mass and procession. No 4 p.m. and 6 p.m. Mass next Sunday."
+    glimpse: "Next Sunday is the Solemnity of Christ the King with adoration from 10 a.m. to 4 p.m. followed by 5 p.m. Mass and procession. No 4 p.m. and 6 p.m. Mass next Sunday."
   },
 
   {
-    id: 8,
     dateTitle: "Sunday 9th November, 2025",
     addedTimestamp: "2025-11-09T00:00:00Z",
     fullText: `St. Stephen Youth will be hosting their Youth Café today after the 7.00 a.m., 8.30 a.m. and 10.00 a.m. Masses. Requesting our parishioners to kindly patronize and motivate our youth.
 
-On Sunday, 23rd November 2025, we celebrate the Solemnity of Our Lord Jesus Christ, the King of the Universe. After the 10.00 a.m. Mass till 4.00 p.m., there will be adoration animated by different communities. At 4.00 p.m., there will be an hour of adoration followed by Mass at 5.00 p.m. celebrated by Fr. Walter D’Souza, followed by a procession with the Blessed Sacrament to Villa Theresa School, Homily and Benediction. Parishioners are encouraged to actively participate in the Holy Hours, Eucharist and the procession.
+On Sunday, 23rd November 2025, we celebrate the Solemnity of Our Lord Jesus Christ, the King of the Universe. After the 10.00 a.m. Mass till 4.00 p.m., there will be adoration animated by different communities. At 4.00 p.m., there will be an hour of adoration followed by Mass at 5.00 p.m. celebrated by Fr. Walter D'Souza, followed by a procession with the Blessed Sacrament to Villa Theresa School, Homily and Benediction. Parishioners are encouraged to actively participate in the Holy Hours, Eucharist and the procession.
 
 Please note that there will be no 4.00 p.m. and 6.00 p.m. Mass on that Sunday.
 
 In preparation for Christmas, parishioners are invited to assist in the cleaning of the Church on Saturday, 29th November 2025 after the 7.00 a.m. Mass. Those willing to help are requested to assemble in the basement of the Church.
 
 Online registrations for KG admissions to Villa Theresa High School for the academic year 2026–27 will commence from Monday, 1st November and continue till 18th December 2025. Kindly refer to the notice board for further details.`,
-    glimpse:
-      "Youth Café today after morning Masses. Christ the King celebrations on 23rd November and Christmas preparation activities announced."
+    glimpse: "Youth Café today after morning Masses. Christ the King celebrations on 23rd November and Christmas preparation activities announced."
   },
 
   {
-    id: 7,
     dateTitle: "Sunday 2nd November, 2025",
     addedTimestamp: "2025-11-02T00:00:00Z",
     fullText: `Parish Pastoral Council meeting will be held today (tomorrow) Sunday, 2nd November 2025 immediately after the 10.00 a.m. Mass. All PPC members are requested to attend this meeting.
@@ -192,12 +228,10 @@ Registration for K.G admissions to Villa Theresa High School for the academic ye
 Registration for K.G admissions to Convent of Jesus and Mary for the academic year 2026–2027 will be conducted online. Kindly refer to the notice board for details.
 
 Fr Agnel Ashram is celebrating the 98th Death Anniversary of Fr Agnel. Novena in honour begins from 11th November to 19th November. Kindly refer to the notice board.`,
-    glimpse:
-      "Parish Pastoral Council meeting on Sunday, 2nd November 2025 after 10 a.m. Mass. Sunday School re-opens today with children sitting in allotted places at 8.30 a.m. Mass."
+    glimpse: "Parish Pastoral Council meeting on Sunday, 2nd November 2025 after 10 a.m. Mass. Sunday School re-opens today with children sitting in allotted places at 8.30 a.m. Mass."
   },
 
   {
-    id: 6,
     dateTitle: "Sunday 26th October, 2025",
     addedTimestamp: "2025-10-26T00:00:00Z",
     fullText: `Saturday, 1st November 2025 is the Solemnity of All Saints. Masses on that day are 7:00 a.m. (Morning) and 7:00 p.m. (Evening).
@@ -211,12 +245,10 @@ Sunday School will resume on 2nd November, 2025. Requesting all the parents to s
 7th November, 2025 is the First Friday of the month and there will be Holy Hour in the Church immediately after the 7:00 p.m. Mass.
 
 The Parish Fathers express their gratitude to the Sunday School Children, Catechists, Youth, Parents, Co-ordinators & Animators of the SCC Communities, the Religious Sisters of all the three communities and you our dear parishioners for your generosity and support to the Missions by putting up stall and patronizing the same.`,
-    glimpse:
-      "Saturday, 1st November 2025 is the Solemnity of All Saints. Masses at 7:00 a.m. and 7:00 p.m. Sunday, 2nd November is All Souls Day with Masses as usual."
+    glimpse: "Saturday, 1st November 2025 is the Solemnity of All Saints. Masses at 7:00 a.m. and 7:00 p.m. Sunday, 2nd November is All Souls Day with Masses as usual."
   },
 
   {
-    id: 5,
     dateTitle: "Sunday 19th October, 2025",
     addedTimestamp: "2025-10-19T00:00:00Z",
     fullText: `Sunday, 19th October 2025 is celebrated as Mission Sunday and a second collection will be made which is for the missions. After all the Sunday morning Masses, the SCC communities have setup stalls selling variety of food items. The proceeds from these earmarked for the Missions will be sent to the Archdiocese. Please patronize and support the missions (No parking will be allowed on Sunday morning).
@@ -226,12 +258,10 @@ There will be no Sunday School on 26th October 2025 due to the Diwali Vacations.
 Saturday, 1st November 2025 is the Solemnity of All Saints. Masses on that day are at 7:00 a.m. (morning) and 7:00 p.m. (evening).
 
 Sunday, 2nd November 2025 is Commemoration of all the Faithful Departed (All Souls Day). Masses as of every Sunday. A box earmarked for All Souls Day intentions is kept in the Church. Those who wish to offer a Mass on 2nd November (All Souls Day) are requested to write the names of your deceased loved ones and drop it in that box, with or without Mass stipend.`,
-    glimpse:
-      "Sunday, 19th October 2025 is celebrated as Mission Sunday. SCC communities will have food stalls after Sunday morning Masses. Proceeds go to the Missions."
+    glimpse: "Sunday, 19th October 2025 is celebrated as Mission Sunday. SCC communities will have food stalls after Sunday morning Masses. Proceeds go to the Missions."
   },
 
   {
-    id: 4,
     dateTitle: "Sunday 12th October, 2025",
     addedTimestamp: "2025-10-12T00:00:00Z",
     fullText: `Sunday, 12th October 2025, St. Stephen's Youth Group is putting up a snacks & tea stall after the 8.30 a.m. & 10.00 a.m. Masses, the proceeds of the sale go to the Pontifical Mission Society. Please patronize & support our Youth.
@@ -247,12 +277,10 @@ The CCBI Commission for Theology and Doctrine is organising a National Symposium
 At the PPC meeting last Sunday we discussed about how our parishioners could avail of the various Government Schemes entitled to minorities. The social worker at St Elizabeth Hospital and the Community Co-ordinators who have received a what's up message with reference to documents required for the same, will coordinate this process. Kindly get in touch with your respective community coordinators.
 
 As discussed at the last PPC meeting henceforth the mass booking for every month is the LAST SATURDAY of every month, and not on 23rd of every month.`,
-    glimpse:
-      "Sunday, 12th October 2025, St. Stephen's Youth Group is putting up a snacks & tea stall after the 8.30 a.m. & 10.00 a.m. Masses. Proceeds go to the Pontifical Mission Society."
+    glimpse: "Sunday, 12th October 2025, St. Stephen's Youth Group is putting up a snacks & tea stall after the 8.30 a.m. & 10.00 a.m. Masses. Proceeds go to the Pontifical Mission Society."
   },
 
   {
-    id: 3,
     dateTitle: "Sunday 5th October, 2025",
     addedTimestamp: "2025-10-05T00:00:00Z",
     fullText: `Sunday, 5th October we will have our Parish Pastoral Council meeting after the 10 am mass in the Conference Room on the floor. Requesting all PPC members to attend.
@@ -264,12 +292,10 @@ A box earmarked for All Souls Day intentions is kept in the Church. Those who wi
 The Parish fathers express their blessed gratitude to the many parishioners who have joyfully accepted the statue of our Blessed Mother in their homes. The images posted on the Community WhatsApp groups are very heart warming. We pray that Our Blessed Mother queen of every family intercede for us.
 
 St. Stephen's Youth Group is putting up a snacks & tea stall next Sunday, October after the a.m. & a.m. Masses, in order to raise funds for the activities of the Youth Group which include Formation, Fellowship and Service. Please patronize & support our Youth.`,
-    glimpse:
-      "Sunday, 5th October we will have our Parish Pastoral Council meeting after the 10 am Mass. All PPC members are requested to attend."
+    glimpse: "Sunday, 5th October we will have our Parish Pastoral Council meeting after the 10 am Mass. All PPC members are requested to attend."
   },
 
   {
-    id: 2,
     dateTitle: "Sunday 28th September, 2025",
     addedTimestamp: "2025-09-28T00:00:00Z",
     fullText: `Sunday, 28th September 2025 is celebrated as World Day of Migrants.
@@ -289,21 +315,23 @@ Next Sunday 5th October 2025 we will have our PPC meeting after the 10 am mass. 
 St. Stephen's Migrants Association celebrated "Karam festival" last Sunday and it was a great success with more than 800 people participating in the Holy Mass and the subsequent cultural programme. We thank all those who supported us in this endeavour.
 
 We are pleased to inform you of the launch of our parish website. The details of the same are on the notice board.`,
-    glimpse:
-      "Sunday, 28th September 2025 is celebrated as World Day of Migrants."
+    glimpse: "Sunday, 28th September 2025 is celebrated as World Day of Migrants."
   },
 
   {
-    id: 1,
     dateTitle: "Sunday 21st September, 2025",
     addedTimestamp: "2025-09-21T00:00:00Z",
     fullText: `As we have been praying the prayer for Peace, Protection and Communal Harmony in India every Sunday at mass. It is only fitting that we make it part of our daily family prayer, your respective community coordinators will give each family a prayer card, requesting you to kindly pray so that all those framing laws will be filled with wisdom and knowledge for the betterment of every citizen.
 
 The priest of the parish will be visiting Community no 5 on Monday 22nd September 2025 after the 7.00 pm mass. Your respective community coordinator will inform you of the same.`,
-    glimpse:
-      "Please include the daily prayer for Peace, Protection and Communal Harmony in your family prayer. Community coordinators will provide prayer cards."
+    glimpse: "Please include the daily prayer for Peace, Protection and Communal Harmony in your family prayer. Community coordinators will provide prayer cards."
   }
 ];
+
+// Sort announcements by timestamp (newest first)
+const announcements = announcementsRaw
+  .sort((a, b) => new Date(b.addedTimestamp) - new Date(a.addedTimestamp))
+  .map((ann, index) => ({ ...ann, id: index }));
 
 // --- Animation helper ---
 function animateHeight(element, expand = true, duration = 420) {
